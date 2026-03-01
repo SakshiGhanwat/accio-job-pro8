@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sports Day Callback Project</title>
+</head>
+<body>
+
+<script>
+
+// Initial score object
+let scores = { Red: 0, Blue: 0, Green: 0, Yellow: 0 };
+
+
+// 1️⃣ Opening Ceremony
+function OpeningCeremony(callback) {
+    console.log("🏁 Sports Day is Starting...");
+
+    let count = 0;
+
+    let interval = setInterval(() => {
+        count++;
+        console.log("Opening Ceremony in progress...");
+
+        if (count === 3) {
+            clearInterval(interval);
+            console.log("Initial Scores:", scores);
+            callback(scores);
+        }
+    }, 1000);
+}
+
+
+// 2️⃣ Race 100M
+function Race100M(scores, callback) {
+    console.log("\n🏃‍♂️ 100M Race Started...");
+
+    setTimeout(() => {
+
+        let times = {
+            Red: Math.random() * 6 + 10,
+            Blue: Math.random() * 6 + 10,
+            Green: Math.random() * 6 + 10,
+            Yellow: Math.random() * 6 + 10
+        };
+
+        console.log("Race Times:", times);
+
+        let sorted = Object.entries(times).sort((a, b) => a[1] - b[1]);
+
+        scores[sorted[0][0]] += 50;
+        scores[sorted[1][0]] += 25;
+
+        console.log("Updated Scores After Race:", scores);
+
+        callback(scores);
+
+    }, 3000);
+}
+
+
+// 3️⃣ Long Jump
+function LongJump(scores, callback) {
+    console.log("\n🏃 Long Jump Started...");
+
+    setTimeout(() => {
+
+        let colors = Object.keys(scores);
+        let winner = colors[Math.floor(Math.random() * colors.length)];
+
+        console.log("Long Jump Winner:", winner);
+
+        scores[winner] += 150;
+
+        console.log("Updated Scores After Long Jump:", scores);
+
+        callback(scores);
+
+    }, 2000);
+}
+
+
+// 4️⃣ High Jump
+function HighJump(scores, callback) {
+    console.log("\n🏆 High Jump Started...");
+
+    let userInput = prompt("Enter the color who won High Jump (Red/Blue/Green/Yellow):");
+
+    if (userInput && scores.hasOwnProperty(userInput)) {
+        scores[userInput] += 100;
+        console.log(userInput + " won High Jump!");
+    } else {
+        console.log("Invalid Input or No Input! No points awarded.");
+    }
+
+    console.log("Updated Scores After High Jump:", scores);
+
+    callback(scores);
+}
+
+
+// 5️⃣ Award Ceremony
+function AwardCeremony(scores) {
+    console.log("\n🎉 Award Ceremony 🎉");
+
+    let sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+
+    console.log("Final Scores:", scores);
+
+    console.log("🥇 First Place:", sorted[0][0]);
+    console.log("🥈 Second Place:", sorted[1][0]);
+    console.log("🥉 Third Place:", sorted[2][0]);
+}
+
+
+// 🔗 Callback Chain Execution
+OpeningCeremony((scores) => {
+    Race100M(scores, (scores) => {
+        LongJump(scores, (scores) => {
+            HighJump(scores, (scores) => {
+                AwardCeremony(scores);
+            });
+        });
+    });
+});
+
+</script>
+
+</body>
+</html>
